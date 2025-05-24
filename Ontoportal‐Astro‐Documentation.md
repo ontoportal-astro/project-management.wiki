@@ -1,5 +1,3 @@
-# OntoPortal-Astro VM Documentation
-
 ## 1. Users in the Virtual Machine
 
 The VM includes the following users:
