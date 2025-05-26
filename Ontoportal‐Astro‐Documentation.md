@@ -5,50 +5,42 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 
 ## Table of Contents
 
-1. 🖥️ [Virtual Machine Details](#1-virtual-machine-details)  
-2. 👥 [Users](#2-users)  
-3. 🛠️ [Services](#3-services)  
-4. 🔐 [Sudo Commands for ontoportal](#4-sudo-commands-for-ontoportal)  
-5. 🧩 [Application Code](#5-application-code)  
-6. 📦 [VM Deployment](#6-vm-deployment)  
-7. ✅ [Tips](#-tips)  
+1. 👥 [Users](#2-users)  
+2. 🛠️ [Services](#3-services)  
+3. 🔐 [Sudo Commands for ontoportal](#4-sudo-commands-for-ontoportal)  
+4. 🧩 [Application Code](#5-application-code)  
+5. 📦 [VM Deployment](#6-vm-deployment)  
+6. ✅ [Tips](#-tips)  
 
 --- 
-## 🖥️ 1. Virtual Machine Details
 
-**Default Configuration:**
-
-- **Memory:** 16 GB
-- **Processors:** 4
-- **Disk:** 38 GB
-
-## 👥 2. Users
+## 👥 1. Users
 
 - **root** — Admin user with full privileges.  
 - **ontoportal** — Main user to manage services.  
 - **ubuntu** — Default system user for general operations.
 
 
-## 🛠️ 3. Services
+## 🛠️ 2. Services
 
 | **Service**                   | **Description**                                                      | **Path**                             | **Port(s)**         |
 |------------------------------|----------------------------------------------------------------------|--------------------------------------|---------------------|
-| **ncbo_cron**                | Background jobs (indexing, metrics)                                  | `/opt/ontoportal/ncbo_cron`          | 55555 *(internal)*  |
-| **ontologies_api**           | OntoPortal API server                                                | `/opt/ontoportal/ontologies_api`     | 1111 *(internal)*   |
+| **ncbo_cron**                | Background jobs (indexing, metrics)                                  | `/opt/ontoportal/ncbo_cron`          | / |
+| **ontologies_api**           | OntoPortal API server                                                | `/opt/ontoportal/ontologies_api`     | 8080 *(internal)*   |
 | **bioportal_web_ui**         | Web UI server                                                        | `/opt/ontoportal/bioportal_web_ui`   | 8082 *(internal)*   |
 | **virtuoso**                 | RDF triple store                                                     | `/opt/virtuoso`                       | 8890 *(internal)*   |
-| **tomcat**                   | Servlet container (AnnotatorPlus, Biomixer, O'Faire)                 | `/opt/tomcat-9.0.102`                 | 8080, 8005 *(int)*  |
+| **tomcat**                   | Servlet container (AnnotatorPlus, Biomixer, O'Faire)                 | `/opt/tomcat-9.0.102`                 | 8005 *(int)*  |
 | **mysql**                    | Relational database                                                  | `/usr/sbin/mysqld`                    | 3306 *(internal)*   |
-| **redis-server-persistent**  | Background task Redis                                                | `/usr/bin/redis-server`              | 6379 *(internal)*   |
-| **redis-server-goo_cache**   | Ontology metadata cache                                              | `/usr/bin/redis-server`              | 6380 *(internal)*   |
-| **redis-server-http_cache**  | HTTP cache                                                           | `/usr/bin/redis-server`              | 6381 *(internal)*   |
-| **mgrep**                    | Annotation terminology recognizer                                    | `/opt/mgrep`                          | 9983 *(internal)*   |
+| **redis-server-persistent**  | Background task Redis                                                | `/usr/bin/redis-server`              | / |
+| **redis-server-goo_cache**   | Ontology metadata cache                                              | `/usr/bin/redis-server`              | / |
+| **redis-server-http_cache**  | HTTP cache                                                           | `/usr/bin/redis-server`              | / |
+| **mgrep**                    | Annotation terminology recognizer                                    | `/opt/mgrep`                          | 55555 *(internal)*   |
 | **memcached**                | Shared in-memory cache                                               | `/usr/bin/memcached`                 | 11211 *(internal)*  |
 | **solr**                     | Ontology search indexer                                              | `/opt/solr`                           | 8983 *(internal)*   |
 | **nginx**                    | Web server & reverse proxy                                           | `/usr/sbin/nginx`                    | **80, 443** *(open)*|
 
 
-## 🔐 4. Sudo Commands for `ontoportal`
+## 🔐 3. Sudo Commands for `ontoportal`
 
 `ontoportal` can run the following commands **without password**:
 
@@ -71,7 +63,7 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 | `/opt/ontoportal/virtual_appliance/utils/bootstrap/gen_tlscert.sh` | Generate TLS certificate. |
 
 
-## 🧩 5. Application Code
+## 🧩 4. Application Code
 
 ### Primary Projects:
 - **ontologies_api** — Core API
@@ -100,14 +92,14 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 
 ---
 
-## 📦 6. VM Deployment
+## 📦 5. VM Deployment
 
 ### ✅ Minimum Server Requirements
 
 > Based on AgroPortal production server usage:
 
-- **Storage:** 247 GB  
-- **RAM:** 100 GB  
+- **Storage:** 250 GB
+- **RAM:** 64 GB  
 - **CPU:** Intel Core (Haswell, IBRS), 16 cores @ 2.19 GHz
 
 ### 🔧 Steps to Deploy the OVA
