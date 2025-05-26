@@ -1,14 +1,26 @@
-## 1. Users in the Virtual Machine
+### 1. Détails de la VM
 
+### 2. Users in the Virtual Machine
 The VM includes the following users:
-
 - **root**: Administrative user with full access.
 - **ontoportal**: The main user for managing all services and projects is ontoportal.
 - **ubuntu**: Default system user for general operations.
+### 2. Services and tools inside the VM
 
----
+| **Tools** | **Description** | **Path** |
+| --- | --- | --- |
+| virtuoso.service | RDF triple store used to store and query ontology data. | `/opt/virtuoso` |
+| tomcat.service | Java servlet container running BioPortal's REST API and other components. | `/opt/tomcat-9.0.102` |
+| redis-server-persistent.service | Redis instance for storing persistent background task data. | `/usr/bin/redis-server` |
+| mgrep.service | Terminology recognition engine used for annotation services. | `/etc/systemd/system/mgrep.service` |
+| memcached.service | In-memory cache for fast data retrieval, shared across components. | `/lib/systemd/system/memcached.service` |
+| solr.service | Apache Solr engine for ontology search indexing and retrieval. | `/etc/systemd/system/solr.service` |
+| nginx.service | Web server and reverse proxy serving UI and APIs. | `/lib/systemd/system/nginx.service` |
+| ncbo_cron.service | Scheduler for background jobs like indexing, metrics, and analytics. | `/etc/systemd/system/ncbo_cron.service` |
+| unicorn.service | App server running the NCBO UI (Ruby on Rails) backend. | `/etc/systemd/system/unicorn.service` |
+| ui.service | Service running the BioPortal web UI. May wrap the unicorn service. | `/etc/systemd/system/ui.service` |
 
-## 2. Projects and Tools
+
 
 - Application projects: `/opt/ontoportal`
     - **ontoportal_web_ui**: Frontend web interface.
