@@ -2,16 +2,25 @@
 
 This documentation provides a complete OntoPortal-Astro VM environment, including the UI, API, background jobs, and supporting services.
 
----
 
+## Table of Contents
+
+1. 🖥️ [Virtual Machine Details](#1-virtual-machine-details)  
+2. 👥 [Users](#2-users)  
+3. 🛠️ [Services](#3-services)  
+4. 🔐 [Sudo Commands for ontoportal](#4-sudo-commands-for-ontoportal)  
+5. 🧩 [Application Code](#5-application-code)  
+6. 📦 [VM Deployment](#6-vm-deployment)  
+7. ✅ [Tips](#-tips)  
+
+--- 
 ## 🖥️ 1. Virtual Machine Details
 
 **Default Configuration:**
 
-- **Memory:** 16 GB  
-- **Processors:** 4  
-- **Disk:** 38 GB  
-- **Data Directory:** `/srv/ontoportal`
+- **Memory:** 16 GB
+- **Processors:** 4
+- **Disk:** 38 GB
 
 ## 👥 2. Users
 
@@ -121,3 +130,21 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
    ```bash
    sudo su ontoportal
    ```
+7. **check the status of the services**
+   ```bash
+   ~ sudo opstatus
+     virtuoso.service                    active
+     tomcat.service                      active
+     redis-server-goo_cache.service      active
+     redis-server-http_cache.service     active
+     redis-server-persistent.service     active
+     mgrep.service                       active
+     memcached.service                   active
+     solr.service                        active
+     ncbo_cron.service                   active
+     unicorn.service                     active
+     ui.service                          active
+     nginx.service                       active
+   ```
+
+8. Check the interface on port 80 or 443 and the API at port 8080
