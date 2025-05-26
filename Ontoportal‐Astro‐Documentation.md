@@ -10,7 +10,6 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 3. 🔐 [Sudo Commands for ontoportal](#4-sudo-commands-for-ontoportal)  
 4. 🧩 [Application Code](#5-application-code)  
 5. 📦 [VM Deployment](#6-vm-deployment)  
-6. ✅ [Tips](#-tips)  
 
 --- 
 
