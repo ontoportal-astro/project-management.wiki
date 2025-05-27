@@ -97,7 +97,7 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 
 > Based on AgroPortal production server usage:
 
-- **Storage:** 250 GB
+- **Storage:** SSD 250 GB
 - **RAM:** 64 GB  
 - **CPU:** Intel Core (Haswell, IBRS), 16 cores @ 2.19 GHz
 
