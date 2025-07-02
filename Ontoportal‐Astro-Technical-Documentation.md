@@ -119,7 +119,7 @@ This documentation provides a complete OntoPortal-Astro VM environment, includin
 
 6. **Switch to `ontoportal`:**  
    ```bash
-   sudo su ontoportal
+   sudo su ubuntu
    ```
 7. **check the status of the services**
    ```bash
